@@ -5,7 +5,7 @@
 
 ## Overview
 
-This project uses a **synthetic** dataset modeled on selected variables from the Study of Transition, Outcomes, and Gender (STRONG). It develops a reproducible descriptive analysis of adult participants, comparing transfeminine (TF) and transmasculine (TM) subgroups.
+This project uses a synthetic dataset modeled on selected variables from the Study of Transition, Outcomes, and Gender (STRONG). It develops a reproducible descriptive analysis of adult participants, comparing transfeminine (TF) and transmasculine (TM) subgroups.
 
 **All observations are simulated. No actual STRONG participant-level data are included. Results are not findings from the real STRONG study.**
 
@@ -72,8 +72,8 @@ The Makefile uses the supplied synthetic dataset as input; it does not automatic
 | --- | --- | --- |
 | Synthetic data generation | `code/00_simulate_data.R` | `data/strong_simulated.rds` |
 | Adult sample preparation | `code/01_prepare_data.R` | `output/analysis_data.rds` |
-| **Table 1: Participant characteristics by TF/TM** | **`code/02_make_table1.R`** | `output/table1.rds` |
-| **Figure 1: Faceted age distributions** | **`code/03_make_figure1.R`** | `output/figure1.png` |
+| Table 1: Participant characteristics by TF/TM | `code/02_make_table1.R` | `output/table1.rds` |
+| Figure 1: Faceted age distributions | `code/03_make_figure1.R` | `output/figure1.png` |
 | Final HTML and PDF reports | `strong_analysis.Rmd` and `Makefile` | `strong_analysis.html`, `strong_analysis.pdf` |
 
 The analysis includes simulated STRONG participants aged 18 years and older who are classified as transfeminine (TF) or transmasculine (TM). Table 1 summarizes age at index (mean and standard deviation) and demographic characteristics (counts and percentages). Figure 1 presents age distributions separately for the TF and TM subgroups.
@@ -81,3 +81,23 @@ The analysis includes simulated STRONG participants aged 18 years and older who 
 ## Privacy and interpretation
 
 This repository contains only synthetic data modeled on selected variables from the STRONG study. No actual participant-level data are included, and the results should not be interpreted as findings from the real STRONG study.
+
+## Package Management with renv
+
+This project uses the `renv` package to manage R package dependencies and improve reproducibility. The `renv.lock` file records the package versions required to reproduce the analysis.
+
+To restore the package environment after cloning the repository, open a terminal in the project directory and run:
+
+```bash
+make install
+```
+
+This command runs `renv::restore()` to install the package versions recorded in `renv.lock`.
+
+If packages are added or updated during the analysis, run the following command in R to update the lockfile:
+
+```r
+renv::snapshot()
+```
+
+The updated `renv.lock` file should be committed and pushed to GitHub so collaborators can restore the same package environment.

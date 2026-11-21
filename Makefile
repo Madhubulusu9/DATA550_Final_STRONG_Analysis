@@ -1,4 +1,6 @@
-.PHONY: all clean
+.PHONY: all clean install
+install:
+	Rscript -e 'renv::restore(prompt = FALSE)'
 
 all: strong_analysis.html strong_analysis.pdf
 
