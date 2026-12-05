@@ -1,0 +1,14 @@
+.git
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.DS_Store
+*.Rproj
+renv/library
+renv/staging
+renv/.cache
+output/
+report/
+strong_analysis.html
+strong_analysis.pdf

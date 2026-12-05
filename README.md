@@ -47,7 +47,7 @@ Open a Terminal in the STRONG_Data_Analysis project directory. Make sure the req
 Then run this in the **Terminal**, not the R Console:
 
 ```bash
-make
+make all
 ```
 
 The Makefile generates two versions of the final report:
@@ -61,7 +61,7 @@ To rebuild all generated outputs from scratch:
 
 ```bash
 make clean
-make
+make all
 ```
 
 The Makefile uses the supplied synthetic dataset as input; it does not automatically rerun the simulation.
@@ -101,3 +101,53 @@ renv::snapshot()
 ```
 
 The updated `renv.lock` file should be committed and pushed to GitHub so collaborators can restore the same package environment.
+
+## Reproducibility with Docker
+
+This project uses Docker to provide a reproducible environment containing R, required R packages, system dependencies, and LaTeX.
+
+### Docker Hub
+
+https://hub.docker.com/r/madhubulusu9/strong_report
+
+Image: `madhubulusu9/strong_report:v1`
+
+### Build the Docker image locally
+
+With Docker installed and running, execute the following command from the project directory:
+
+```bash
+docker build -t strong_report:v1 .
+```
+
+### Run the locally built Docker image
+
+```bash
+mkdir -p report
+docker run --rm -v "$(pwd)/report:/home/rstudio/project/report" strong_report:v1
+```
+
+### Generate reports using the published Docker image
+
+For macOS or Linux:
+
+```bash
+make docker-run
+```
+
+For Windows using Git Bash:
+
+```bash
+make docker-run-windows
+```
+
+The Makefile automatically creates the report directory, runs the Docker container, and saves the following reports:
+
+- `report/strong_analysis.html`
+- `report/strong_analysis.pdf`
+
+Docker and GNU Make are required. No local installation of R, R packages, or LaTeX is needed.
+
+### Verification
+
+Both AMD64 and ARM64 versions of the published Docker image were successfully tested on an Apple Silicon Mac. Both generated the HTML and PDF reports successfully. The Windows-specific Makefile target was syntax-checked but has not been tested on Windows.

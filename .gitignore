@@ -4,3 +4,6 @@
 .Ruserdata
 .DS_Store
 Rplots.pdf
+/report/
+/report_test_arm64/
+/report_test_amd64/

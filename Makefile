@@ -1,4 +1,4 @@
-.PHONY: all clean install
+.PHONY: all clean install docker-run docker-run-windows
 install:
 	Rscript -e 'renv::restore(prompt = FALSE)'
 
@@ -21,3 +21,11 @@ output/analysis_data.rds: code/01_prepare_data.R data/strong_simulated.rds
 
 clean:
 	rm -f output/analysis_data.rds output/table1.rds output/figure1.png strong_analysis.html strong_analysis.pdf
+
+docker-run:
+	mkdir -p report
+	docker run --rm -v "$(CURDIR)/report:/home/rstudio/project/report" madhubulusu9/strong_report:v1
+
+docker-run-windows:
+	mkdir -p report
+	MSYS_NO_PATHCONV=1 docker run --rm -v "$$(pwd -W)/report:/home/rstudio/project/report" madhubulusu9/strong_report:v1
