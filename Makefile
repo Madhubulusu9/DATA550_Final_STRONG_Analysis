@@ -1,8 +1,9 @@
 .PHONY: all clean install docker-run docker-run-windows
-install:
-	Rscript -e 'renv::restore(prompt = FALSE)'
 
 all: strong_analysis.html strong_analysis.pdf
+
+install:
+	Rscript -e 'renv::restore(prompt = FALSE)'
 
 strong_analysis.html: strong_analysis.Rmd output/table1.rds output/figure1.png
 	Rscript -e "rmarkdown::render('strong_analysis.Rmd', output_format = 'html_document')"

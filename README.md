@@ -18,7 +18,7 @@ This project uses a synthetic dataset modeled on selected variables from the Stu
 ## Project structure
 
 ```text
-STRONG_Data_Analysis/
+DATA550_Final_STRONG_Analysis/
 ├── code/
 │   ├── 00_simulate_data.R
 │   ├── 01_prepare_data.R
@@ -42,7 +42,7 @@ STRONG_Data_Analysis/
 
 ## How to generate the report
 
-Open a Terminal in the STRONG_Data_Analysis project directory. Make sure the required software and packages listed above are installed before running the commands below.
+Open a Terminal in the project directory. Make sure the required software and packages listed above are installed before running the commands below.
 
 Then run this in the **Terminal**, not the R Console:
 
